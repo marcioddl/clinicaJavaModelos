@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<clinica:Clinica xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:clinica="clinica"
+    xsi:schemaLocation="clinica clinica.ecore"
+    nome="Clínica Saúde Integral"
+    cnpj="12.345.678/0001-99"
+    endereco="Rua das Flores, 500 — Teresina, PI"
+    telefone="(86) 3215-0000"
+    horaAbertura="7"
+    horaFechamento="19">
+
+  <convenios xmi:id="conv01"
+      nome="Unimed Teresina"
+      registroANS="312345"
+      percentualCobertura="80.0"/>
+
+  <convenios xmi:id="conv02"
+      nome="Hapvida"
+      registroANS="398765"
+      percentualCobertura="70.0"/>
+
+  <especialidades xmi:id="esp01"
+      nome="Clínica Geral"
+      valorBase="150.00"/>
+
+  <especialidades xmi:id="esp02"
+      nome="Cardiologia"
+      valorBase="250.00"/>
+
+  <especialidades xmi:id="esp03"
+      nome="Dermatologia"
+      valorBase="200.00"/>
+
+  <medicos xmi:id="med01"
+      nome="Dra. Ana Paula Mendes"
+      dataNascimento="1980-03-15"
+      telefone="(86) 99901-1111"
+      email="ana.mendes@clinica.com"
+      endereco="Teresina, PI"
+      crm="CRM-PI 4521"
+      ativo="true"
+      especialidades="esp01 esp02">
+    <gradeHoraria diaSemana="SEGUNDA" horaInicio="8"  horaFim="12"/>
+    <gradeHoraria diaSemana="SEGUNDA" horaInicio="14" horaFim="18"/>
+    <gradeHoraria diaSemana="QUARTA"  horaInicio="8"  horaFim="12"/>
+    <gradeHoraria diaSemana="SEXTA"   horaInicio="8"  horaFim="12"/>
+  </medicos>
+
+  <medicos xmi:id="med02"
+      nome="Dr. Carlos Eduardo Lima"
+      dataNascimento="1975-07-22"
+      telefone="(86) 99902-2222"
+      email="carlos.lima@clinica.com"
+      endereco="Teresina, PI"
+      crm="CRM-PI 3187"
+      ativo="true"
+      especialidades="esp03">
+    <gradeHoraria diaSemana="TERCA"  horaInicio="8"  horaFim="12"/>
+    <gradeHoraria diaSemana="QUINTA" horaInicio="8"  horaFim="12"/>
+    <gradeHoraria diaSemana="SABADO" horaInicio="8"  horaFim="12"/>
+  </medicos>
+
+  <medicos xmi:id="med03"
+      nome="Dr. Roberto Farias"
+      dataNascimento="1968-11-10"
+      telefone="(86) 99903-3333"
+      email="roberto.farias@clinica.com"
+      endereco="Teresina, PI"
+      crm="CRM-PI 2045"
+      ativo="false"
+      especialidades="esp01">
+  </medicos>
+
+  <funcionarios xmi:id="func01"
+      nome="Maria da Silva"
+      dataNascimento="1990-05-20"
+      telefone="(86) 99904-4444"
+      email="maria.silva@clinica.com"
+      endereco="Teresina, PI"
+      matricula="F001"
+      cargo="RECEPCIONISTA"/>
+
+  <funcionarios xmi:id="func02"
+      nome="José Almeida"
+      dataNascimento="1985-09-12"
+      telefone="(86) 99905-5555"
+      email="jose.almeida@clinica.com"
+      endereco="Teresina, PI"
+      matricula="F002"
+      cargo="ADMINISTRADOR"/>
+
+  <funcionarios xmi:id="func03"
+      nome="Lúcia Ferreira"
+      dataNascimento="1992-01-30"
+      telefone="(86) 99906-6666"
+      email="lucia.ferreira@clinica.com"
+      endereco="Teresina, PI"
+      matricula="F003"
+      cargo="FINANCEIRO"/>
+
+  <pacientes xmi:id="pac01"
+      nome="João Pedro Oliveira"
+      dataNascimento="1995-04-10"
+      telefone="(86) 99907-7777"
+      email="joao.oliveira@email.com"
+      endereco="Rua A, 100 — Teresina, PI"
+      cpf="111.222.333-44"
+      historicoClinico="Hipertensão arterial diagnosticada em 2022."
+      convenio="conv01">
+    <prontuario numero="PRONT-001" dataAbertura="2024-01-15"/>
+  </pacientes>
+
+  <pacientes xmi:id="pac02"
+      nome="Francisca Souza Santos"
+      dataNascimento="1988-12-05"
+      telefone="(86) 99908-8888"
+      email="francisca.santos@email.com"
+      endereco="Rua B, 200 — Teresina, PI"
+      cpf="555.666.777-88"
+      historicoClinico="Sem histórico relevante.">
+    <prontuario numero="PRONT-002" dataAbertura="2024-03-20"/>
+  </pacientes>
+
+  <pacientes xmi:id="pac03"
+      nome="Antônio Carlos Pereira"
+      dataNascimento="1970-08-25"
+      telefone="(86) 99909-9999"
+      email="antonio.pereira@email.com"
+      endereco="Rua C, 300 — Teresina, PI"
+      cpf="999.888.777-66"
+      historicoClinico="Diabetes tipo 2; acompanhamento cardiológico."
+      convenio="conv02">
+    <prontuario numero="PRONT-003" dataAbertura="2023-11-08"/>
+  </pacientes>
+
+   <consultas xmi:id="con01"
+      dataHora="2026-04-10T09:00"
+      duracaoMinutos="30"
+      status="PAGA"
+      observacoes="Consulta de rotina — acompanhamento cardiológico."
+      medico="med01"
+      paciente="pac01"
+      especialidade="esp02">
+    <prontuarioRegistro
+        anamnese="Paciente relata cansaço ao subir escadas. Sem dor torácica."
+        diagnostico="Hipertensão estágio 1 controlada. Solicitar ECG de controle."
+        conduta="Manter Losartana 50mg. Retorno em 90 dias."/>
+    <receitas dataEmissao="2026-04-10">
+      <itens medicamento="Losartana Potássica 50mg"
+             dosagem="1 comprimido/dia"
+             instrucoes="Tomar pela manhã, em jejum."/>
+      <itens medicamento="AAS 100mg"
+             dosagem="1 comprimido/dia"
+             instrucoes="Tomar após o almoço."/>
+    </receitas>
+    <solicitacoesExame
+        tipoExame="Eletrocardiograma (ECG)"
+        dataEmissao="2026-04-10"
+        status="SOLICITADO"
+        laboratorio="Laboratório São Lucas"/>
+    <pagamento
+        valor="250.00"
+        formaPagamento="PLANO_SAUDE"
+        dataPagamento="2026-04-10"
+        desconto="200.00"/>
+  </consultas>
+
+  <consultas xmi:id="con02"
+      dataHora="2026-04-11T08:30"
+      duracaoMinutos="25"
+      status="PAGA"
+      observacoes="Avaliação de lesão cutânea no antebraço."
+      medico="med02"
+      paciente="pac02"
+      especialidade="esp03">
+    <prontuarioRegistro
+        anamnese="Lesão pigmentada no antebraço direito há 6 meses, com crescimento."
+        diagnostico="Nevo melanocítico benigno. Sem sinais de malignidade."
+        conduta="Acompanhar. Retorno em 6 meses para dermatoscopia."/>
+    <pagamento
+        valor="200.00"
+        formaPagamento="PIX"
+        dataPagamento="2026-04-11"
+        desconto="0.0"/>
+  </consultas>
+
+  <consultas xmi:id="con03"
+      dataHora="2026-04-21T14:00"
+      duracaoMinutos="30"
+      status="AGENDADA"
+      medico="med01"
+      paciente="pac03"
+      especialidade="esp01"/>
+
+  <consultas xmi:id="con04"
+      dataHora="2026-04-15T10:00"
+      duracaoMinutos="20"
+      status="CANCELADA"
+      medico="med02"
+      paciente="pac01"
+      especialidade="esp03"/>
+
+</clinica:Clinica>

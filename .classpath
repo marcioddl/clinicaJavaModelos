@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="src" path="src"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-21">
+		<attributes>
+			<attribute name="module" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="C:/Users/Marcio Felipe/.p2/pool/plugins/org.eclipse.emf.ecore.xcore.ui_1.35.0.v20251210-1157.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Marcio Felipe/.p2/pool/plugins/org.eclipse.emf.ecore.xcore_1.36.0.v20251210-1145.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Marcio Felipe/.p2/pool/plugins/org.eclipse.emf.ecore.xcore.exporter_1.13.0.v20250910-1205.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Marcio Felipe/.p2/pool/plugins/org.eclipse.emf.ecore.xcore.lib_1.7.1.v20250910-1205.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Marcio Felipe/.p2/pool/plugins/org.eclipse.emf.ecore.editor_2.19.0.v20250910-1205.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Marcio Felipe/.p2/pool/plugins/org.eclipse.emf.ecore.xcore.edit_1.7.1.v20250910-1205.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Marcio Felipe/.p2/pool/plugins/org.eclipse.emf.ecore.xcore.importer_1.8.0.v20250910-1205.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Marcio Felipe/.p2/pool/plugins/org.eclipse.emf.ecore.change.edit_2.10.0.v20250910-1205.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Marcio Felipe/.p2/pool/plugins/org.eclipse.emf.ecore.change_2.17.0.v20250910-1205.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Marcio Felipe/.p2/pool/plugins/org.eclipse.emf.ecore.edit_2.15.0.v20250910-1205.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Marcio Felipe/.p2/pool/plugins/org.eclipse.emf.ecore.xmi_2.40.0.v20251210-1145.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Marcio Felipe/.p2/pool/plugins/org.eclipse.emf.ecore_2.42.0.v20251210-1145.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Marcio Felipe/.p2/pool/plugins/org.eclipse.emf.common.ui_2.27.0.v20251210-1145.jar"/>
+	<classpathentry kind="lib" path="C:/Users/Marcio Felipe/.p2/pool/plugins/org.eclipse.emf.common_2.45.0.v20251210-1145.jar"/>
+	<classpathentry kind="output" path="bin"/>
+</classpath>

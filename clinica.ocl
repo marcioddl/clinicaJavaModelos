@@ -1,0 +1,90 @@
+import 'platform:/resource/clinica/clinica.ecore'
+
+package clinica
+
+context Medico
+  inv RN01_SemConflitoHorarioMedico:
+    self.consultas
+      ->select(c | c.status <> StatusConsulta::CANCELADA)
+      ->forAll(c1, c2 |
+          c1 <> c2 implies c1.dataHora <> c2.dataHora)
+
+context Paciente
+  inv RN02_SemConflitoHorarioPaciente:
+    self.consultas
+      ->select(c | c.status <> StatusConsulta::CANCELADA)
+      ->forAll(c1, c2 |
+          c1 <> c2 implies c1.dataHora <> c2.dataHora)
+
+context Consulta
+  inv RN03_DuracaoMinima:
+    self.duracaoMinutos >= 20
+
+context Consulta
+  inv RN04_DentroDoHorarioFuncionamento:
+    let hora : Integer =
+      self.dataHora.substring(12, 13).toInteger()
+    in
+      hora >= 7 and hora < 19
+
+context Paciente
+  inv RN06_ProntuarioObrigatorio:
+    self.prontuario->notEmpty()
+
+context Consulta
+  inv RN07_ReceitaApenasConsultaRealizada:
+    self.receitas->notEmpty() implies
+      self.status = StatusConsulta::REALIZADA
+
+context Clinica
+  inv RN08_CPFUnico:
+    self.pacientes->isUnique(p | p.cpf)
+
+context Clinica
+  inv RN09_CRMUnico:
+    self.medicos->isUnique(m | m.crm)
+
+context Medico
+  inv RN09_CRMObrigatorio:
+    not self.crm.oclIsUndefined() and self.crm.size() > 0
+
+context Consulta
+  inv RN10_PagaSomenteAposRealizada:
+    self.status = StatusConsulta::PAGA implies
+      self.pagamento->notEmpty()
+
+context Consulta
+  inv RN11_MedicoAtivoParaAgendamento:
+    self.status = StatusConsulta::AGENDADA implies
+      self.medico.ativo = true
+
+context Consulta
+  inv RN12_ValorConsultaCoerente:
+    self.pagamento->notEmpty() implies
+      self.pagamento.valor <= self.especialidade.valorBase
+
+context Consulta
+  inv EspecialidadeDoMedico:
+    self.medico.especialidades->includes(self.especialidade)
+
+context Convenio
+  inv PercentualCoberturaValido:
+    self.percentualCobertura >= 0.0 and self.percentualCobertura <= 100.0
+
+context Especialidade
+  inv ValorBasePositivo:
+    self.valorBase > 0.0
+
+context GradeHoraria
+  inv HorarioConsistente:
+    self.horaInicio < self.horaFim
+
+context Pagamento
+  inv ValorPagamentoPositivo:
+    self.valor > 0.0
+
+context Pagamento
+  inv DescontoNaoNegativo:
+    self.desconto >= 0.0
+
+endpackage
