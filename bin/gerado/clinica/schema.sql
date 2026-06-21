@@ -1,3 +1,5 @@
+-- Script de criação do banco de dados (Gerado via M2T)
+
 CREATE TABLE clinica (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(255),

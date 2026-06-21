@@ -1,256 +1,175 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ecore:EPackage xmi:version="2.0"
-    xmlns:xmi="http://www.omg.org/XMI"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
-    name="clinica"
-    nsURI="clinica"
-    nsPrefix="clinica">
-
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="clinica" nsURI="clinica" nsPrefix="clinica">
   <eClassifiers xsi:type="ecore:EEnum" name="StatusConsulta">
-    <eLiterals name="AGENDADA"  value="0"/>
+    <eLiterals name="AGENDADA"/>
     <eLiterals name="REALIZADA" value="1"/>
-    <eLiterals name="PAGA"      value="2"/>
+    <eLiterals name="PAGA" value="2"/>
     <eLiterals name="CANCELADA" value="3"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EEnum" name="FormaPagamento">
-    <eLiterals name="DINHEIRO"        value="0"/>
+    <eLiterals name="DINHEIRO"/>
     <eLiterals name="CARTAO_CREDITO" value="1"/>
-    <eLiterals name="CARTAO_DEBITO"  value="2"/>
-    <eLiterals name="PLANO_SAUDE"    value="3"/>
-    <eLiterals name="PIX"             value="4"/>
+    <eLiterals name="CARTAO_DEBITO" value="2"/>
+    <eLiterals name="PLANO_SAUDE" value="3"/>
+    <eLiterals name="PIX" value="4"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EEnum" name="DiaSemana">
-    <eLiterals name="SEGUNDA" value="0"/>
-    <eLiterals name="TERCA"   value="1"/>
-    <eLiterals name="QUARTA"  value="2"/>
-    <eLiterals name="QUINTA"  value="3"/>
-    <eLiterals name="SEXTA"   value="4"/>
-    <eLiterals name="SABADO"  value="5"/>
+    <eLiterals name="SEGUNDA"/>
+    <eLiterals name="TERCA" value="1"/>
+    <eLiterals name="QUARTA" value="2"/>
+    <eLiterals name="QUINTA" value="3"/>
+    <eLiterals name="SEXTA" value="4"/>
+    <eLiterals name="SABADO" value="5"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EEnum" name="StatusExame">
-    <eLiterals name="SOLICITADO"  value="0"/>
-    <eLiterals name="EM_ANALISE"  value="1"/>
-    <eLiterals name="CONCLUIDO"   value="2"/>
+    <eLiterals name="SOLICITADO"/>
+    <eLiterals name="EM_ANALISE" value="1"/>
+    <eLiterals name="CONCLUIDO" value="2"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EEnum" name="CargoFuncionario">
-    <eLiterals name="RECEPCIONISTA" value="0"/>
+    <eLiterals name="RECEPCIONISTA"/>
     <eLiterals name="ADMINISTRADOR" value="1"/>
-    <eLiterals name="FINANCEIRO"    value="2"/>
+    <eLiterals name="FINANCEIRO" value="2"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EClass" name="Clinica">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nome"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cnpj"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="endereco"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="telefone"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="horaAbertura"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="7"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="horaFechamento"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="19"/>
-
-    <eStructuralFeatures xsi:type="ecore:EReference" name="pacientes"
-        upperBound="-1" eType="#//Paciente" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="medicos"
-        upperBound="-1" eType="#//Medico" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="funcionarios"
-        upperBound="-1" eType="#//Funcionario" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="especialidades"
-        upperBound="-1" eType="#//Especialidade" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="consultas"
-        upperBound="-1" eType="#//Consulta" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="convenios"
-        upperBound="-1" eType="#//Convenio" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nome" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cnpj" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="endereco" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="telefone" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="horaAbertura" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        defaultValueLiteral="7"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="horaFechamento" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        defaultValueLiteral="19"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="pacientes" upperBound="-1"
+        eType="#//Paciente" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="medicos" upperBound="-1"
+        eType="#//Medico" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="funcionarios" upperBound="-1"
+        eType="#//Funcionario" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="especialidades" upperBound="-1"
+        eType="#//Especialidade" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="consultas" upperBound="-1"
+        eType="#//Consulta" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="convenios" upperBound="-1"
+        eType="#//Convenio" containment="true"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EClass" name="Pessoa" abstract="true">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nome"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
-        lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataNascimento"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="telefone"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="email"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="endereco"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nome" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataNascimento" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="telefone" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="email" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="endereco" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EClass" name="Paciente" eSuperTypes="#//Pessoa">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cpf"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
-        lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="historicoClinico"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-
-    <eStructuralFeatures xsi:type="ecore:EReference" name="prontuario"
-        eType="#//Prontuario" containment="true"
-        lowerBound="1" upperBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="consultas"
-        upperBound="-1" eType="#//Consulta" eOpposite="#//Consulta/paciente"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="convenio"
-        eType="#//Convenio"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cpf" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="historicoClinico" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="prontuario" lowerBound="1"
+        eType="#//Prontuario" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="consultas" upperBound="-1"
+        eType="#//Consulta" eOpposite="#//Consulta/paciente"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="convenio" eType="#//Convenio"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EClass" name="Medico" eSuperTypes="#//Pessoa">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="crm"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
-        lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="ativo"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="crm" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="ativo" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
         defaultValueLiteral="true"/>
-
-    <eStructuralFeatures xsi:type="ecore:EReference" name="especialidades"
-        upperBound="-1" eType="#//Especialidade" lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="gradeHoraria"
-        upperBound="-1" eType="#//GradeHoraria" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="consultas"
-        upperBound="-1" eType="#//Consulta" eOpposite="#//Consulta/medico"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="especialidades" lowerBound="1"
+        upperBound="-1" eType="#//Especialidade"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="gradeHoraria" upperBound="-1"
+        eType="#//GradeHoraria" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="consultas" upperBound="-1"
+        eType="#//Consulta" eOpposite="#//Consulta/medico"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EClass" name="Funcionario" eSuperTypes="#//Pessoa">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="matricula"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
-        lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cargo"
-        eType="#//CargoFuncionario" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="matricula" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cargo" lowerBound="1" eType="#//CargoFuncionario"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EClass" name="Especialidade">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nome"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
-        lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="valorBase"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"
-        lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nome" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="valorBase" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EClass" name="GradeHoraria">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="diaSemana"
-        eType="#//DiaSemana" lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="horaInicio"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
-        lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="horaFim"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
-        lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="diaSemana" lowerBound="1"
+        eType="#//DiaSemana"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="horaInicio" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="horaFim" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EClass" name="Consulta">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataHora"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
-        lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="duracaoMinutos"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
-        lowerBound="1" defaultValueLiteral="30"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="status"
-        eType="#//StatusConsulta" lowerBound="1"
-        defaultValueLiteral="AGENDADA"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="observacoes"
+    <eOperations name="cancelar"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataHora" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-
-    <eStructuralFeatures xsi:type="ecore:EReference" name="medico"
-        eType="#//Medico" lowerBound="1" eOpposite="#//Medico/consultas"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="paciente"
-        eType="#//Paciente" lowerBound="1" eOpposite="#//Paciente/consultas"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="especialidade"
-        eType="#//Especialidade" lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="prontuarioRegistro"
-        eType="#//RegistroProntuario" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="receitas"
-        upperBound="-1" eType="#//ReceitaMedica" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="solicitacoesExame"
-        upperBound="-1" eType="#//SolicitacaoExame" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="pagamento"
-        eType="#//Pagamento" containment="true"/>
-   <eOperations name="cancelar"/>
- </eClassifiers>
-
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="duracaoMinutos" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" defaultValueLiteral="30"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="status" lowerBound="1"
+        eType="#//StatusConsulta" defaultValueLiteral="AGENDADA"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="observacoes" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="medico" lowerBound="1"
+        eType="#//Medico" eOpposite="#//Medico/consultas"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="paciente" lowerBound="1"
+        eType="#//Paciente" eOpposite="#//Paciente/consultas"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="especialidade" lowerBound="1"
+        eType="#//Especialidade"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="prontuarioRegistro" eType="#//RegistroProntuario"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="receitas" upperBound="-1"
+        eType="#//ReceitaMedica" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="solicitacoesExame" upperBound="-1"
+        eType="#//SolicitacaoExame" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="pagamento" eType="#//Pagamento"
+        containment="true"/>
+  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Prontuario">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="numero"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
-        lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataAbertura"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
-        lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="numero" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataAbertura" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EClass" name="RegistroProntuario">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="anamnese"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="diagnostico"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="conduta"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="anamnese" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="diagnostico" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="conduta" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EClass" name="ReceitaMedica">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataEmissao"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
-        lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="itens"
-        upperBound="-1" eType="#//ItemReceita" containment="true"
-        lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataEmissao" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="itens" lowerBound="1" upperBound="-1"
+        eType="#//ItemReceita" containment="true"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EClass" name="ItemReceita">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="medicamento"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
-        lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dosagem"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
-        lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="instrucoes"
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="medicamento" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dosagem" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="instrucoes" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EClass" name="SolicitacaoExame">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="tipoExame"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
-        lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataEmissao"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
-        lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="status"
-        eType="#//StatusExame" defaultValueLiteral="SOLICITADO"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="laboratorio"
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="tipoExame" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="resultado"
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataEmissao" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="status" eType="#//StatusExame"
+        defaultValueLiteral="SOLICITADO"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="laboratorio" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="resultado" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EClass" name="Pagamento">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="valor"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"
-        lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="formaPagamento"
-        eType="#//FormaPagamento" lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataPagamento"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
-        lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="desconto"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="valor" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="formaPagamento" lowerBound="1"
+        eType="#//FormaPagamento"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataPagamento" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="desconto" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"
         defaultValueLiteral="0.0"/>
   </eClassifiers>
-
   <eClassifiers xsi:type="ecore:EClass" name="Convenio">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nome"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
-        lowerBound="1"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="registroANS"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="percentualCobertura"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"
-        lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nome" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="registroANS" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="percentualCobertura" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
   </eClassifiers>
-
 </ecore:EPackage>
