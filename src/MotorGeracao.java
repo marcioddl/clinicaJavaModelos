@@ -35,7 +35,7 @@ public class MotorGeracao {
 
             gerarConfiguracao(outputDir);
 
-            gerarApp(outputDir);
+            //gerarApp(outputDir);
 
             System.out.println("Transformação M2T concluída! Java, SQL, Config e App gerados na pasta: " + outputDir.getPath());
 
@@ -150,13 +150,45 @@ public class MotorGeracao {
         writer.close();
     }
 
-    /**
-     * Gera a classe App.java: ponto de entrada do sistema gerado.
-     * Aplicativo de console interativo (Scanner) que permite cadastrar
-     * Pacientes, Medicos e agendar Consultas, alem de listar o que foi
-     * cadastrado na sessao. Usado para demonstrar ao vivo que o modelo
-     * .ecore foi refletido no codigo gerado, sem ajustes manuais.
-     */
+
+    private static String formatarValorPadrao(String tipoJava, String defaultValueLiteral) {
+        if (defaultValueLiteral == null || defaultValueLiteral.isEmpty()) {
+            return null;
+        }
+        switch (tipoJava) {
+            case "String":
+                return "\"" + defaultValueLiteral.replace("\"", "\\\"") + "\"";
+            case "boolean":
+                return defaultValueLiteral;
+            case "int":
+                return defaultValueLiteral;
+            case "double":
+                return defaultValueLiteral + "d";
+            default:
+                return "\"" + defaultValueLiteral + "\"";
+        }
+    }
+
+    private static String mapearTipoJava(String ecoreType) {
+        switch (ecoreType) {
+            case "EString": return "String";
+            case "EInt": return "int";
+            case "EDouble": return "double";
+            case "EBoolean": return "boolean";
+            default: return "String";
+        }
+    }
+
+    private static String mapearTipoSQL(String ecoreType) {
+        switch (ecoreType) {
+            case "EString": return "VARCHAR(255)";
+            case "EInt": return "INT";
+            case "EDouble": return "DECIMAL(10,2)";
+            case "EBoolean": return "BOOLEAN";
+            default: return "VARCHAR(255)";
+        }
+    }
+    
     private static void gerarApp(File outputDir) throws IOException {
         StringBuilder sb = new StringBuilder();
 
@@ -312,44 +344,5 @@ public class MotorGeracao {
         FileWriter writer = new FileWriter(new File(outputDir, "App.java"));
         writer.write(sb.toString());
         writer.close();
-    }
-
-
-    private static String formatarValorPadrao(String tipoJava, String defaultValueLiteral) {
-        if (defaultValueLiteral == null || defaultValueLiteral.isEmpty()) {
-            return null;
-        }
-        switch (tipoJava) {
-            case "String":
-                return "\"" + defaultValueLiteral.replace("\"", "\\\"") + "\"";
-            case "boolean":
-                return defaultValueLiteral;
-            case "int":
-                return defaultValueLiteral;
-            case "double":
-                return defaultValueLiteral + "d";
-            default:
-                return "\"" + defaultValueLiteral + "\"";
-        }
-    }
-
-    private static String mapearTipoJava(String ecoreType) {
-        switch (ecoreType) {
-            case "EString": return "String";
-            case "EInt": return "int";
-            case "EDouble": return "double";
-            case "EBoolean": return "boolean";
-            default: return "String";
-        }
-    }
-
-    private static String mapearTipoSQL(String ecoreType) {
-        switch (ecoreType) {
-            case "EString": return "VARCHAR(255)";
-            case "EInt": return "INT";
-            case "EDouble": return "DECIMAL(10,2)";
-            case "EBoolean": return "BOOLEAN";
-            default: return "VARCHAR(255)";
-        }
     }
 }
