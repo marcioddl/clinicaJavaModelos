@@ -34,9 +34,17 @@ public class MotorGeracao {
             gerarScriptSQL(ePackage, outputDir);
 
             gerarConfiguracao(outputDir);
+            
+            gerarPSM(ePackage, outputDir);
 
+            for (EClassifier classifier : ePackage.getEClassifiers()) {
+                if (classifier instanceof EClass) {
+                    gerarClasseJava((EClass) classifier, outputDir);
+                }
+            }
+            
             //gerarApp(outputDir);
-
+            
             System.out.println("Transformação M2T concluída! Java, SQL, Config e App gerados na pasta: " + outputDir.getPath());
 
         } catch (Exception e) {
@@ -44,6 +52,45 @@ public class MotorGeracao {
         }
     }
 
+    //gerar psm
+    private static void gerarPSM(EPackage ePackage, File outputDir) throws IOException {
+        StringBuilder psm = new StringBuilder();
+        psm.append("# PSM (Platform Specific Model) — gerado a partir do PIM (clinica.ecore)\n");
+        psm.append("# Plataforma alvo: Java + JPA/SQL\n\n");
+
+        for (EClassifier classifier : ePackage.getEClassifiers()) {
+            if (classifier instanceof EClass) {
+                EClass eClass = (EClass) classifier;
+                psm.append("classe ").append(eClass.getName())
+                   .append(eClass.isAbstract() ? " (abstrata)" : "").append(" {\n");
+
+                for (EStructuralFeature feature : eClass.getEStructuralFeatures()) {
+                    if (feature instanceof EAttribute) {
+                        EAttribute attr = (EAttribute) feature;
+                        String tipoJava = mapearTipoJava(attr.getEType().getName());
+                        String tipoSQL = mapearTipoSQL(attr.getEType().getName());
+                        psm.append("    ").append(feature.getName())
+                           .append(" : java=").append(tipoJava)
+                           .append(", sql=").append(tipoSQL).append("\n");
+                    } else if (feature instanceof EReference) {
+                        EReference ref = (EReference) feature;
+                        String tipo = ref.isMany()
+                            ? "List<" + ref.getEReferenceType().getName() + ">"
+                            : ref.getEReferenceType().getName();
+                        psm.append("    ").append(feature.getName())
+                           .append(" : referencia=").append(tipo).append("\n");
+                    }
+                }
+                psm.append("}\n\n");
+            }
+        }
+
+        FileWriter writer = new FileWriter(new File(outputDir, "psm.txt"));
+        writer.write(psm.toString());
+        writer.close();
+    }
+    
+    
     private static void gerarClasseJava(EClass eClass, File outputDir) throws IOException {
         StringBuilder sb = new StringBuilder();
         String className = eClass.getName();
@@ -169,6 +216,7 @@ public class MotorGeracao {
         }
     }
 
+    //recebe string ecore e retrona com termos em java
     private static String mapearTipoJava(String ecoreType) {
         switch (ecoreType) {
             case "EString": return "String";

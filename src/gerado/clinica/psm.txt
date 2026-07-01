@@ -1,0 +1,115 @@
+# PSM (Platform Specific Model) — gerado a partir do PIM (clinica.ecore)
+# Plataforma alvo: Java + JPA/SQL
+
+classe Clinica {
+    nome : java=String, sql=VARCHAR(255)
+    cnpj : java=String, sql=VARCHAR(255)
+    endereco : java=String, sql=VARCHAR(255)
+    telefone : java=String, sql=VARCHAR(255)
+    horaAbertura : java=int, sql=INT
+    horaFechamento : java=int, sql=INT
+    pacientes : referencia=List<Paciente>
+    medicos : referencia=List<Medico>
+    funcionarios : referencia=List<Funcionario>
+    especialidades : referencia=List<Especialidade>
+    consultas : referencia=List<Consulta>
+    convenios : referencia=List<Convenio>
+}
+
+classe Pessoa (abstrata) {
+    nome : java=String, sql=VARCHAR(255)
+    dataNascimento : java=String, sql=VARCHAR(255)
+    telefone : java=String, sql=VARCHAR(255)
+    email : java=String, sql=VARCHAR(255)
+    endereco : java=String, sql=VARCHAR(255)
+}
+
+classe Paciente {
+    cpf : java=String, sql=VARCHAR(255)
+    historicoClinico : java=String, sql=VARCHAR(255)
+    prontuario : referencia=Prontuario
+    consultas : referencia=List<Consulta>
+    convenio : referencia=Convenio
+}
+
+classe Medico {
+    crm : java=String, sql=VARCHAR(255)
+    ativo : java=boolean, sql=BOOLEAN
+    especialidades : referencia=List<Especialidade>
+    gradeHoraria : referencia=List<GradeHoraria>
+    consultas : referencia=List<Consulta>
+}
+
+classe Funcionario {
+    matricula : java=String, sql=VARCHAR(255)
+    cargo : java=String, sql=VARCHAR(255)
+}
+
+classe Especialidade {
+    nome : java=String, sql=VARCHAR(255)
+    valorBase : java=double, sql=DECIMAL(10,2)
+}
+
+classe GradeHoraria {
+    diaSemana : java=String, sql=VARCHAR(255)
+    horaInicio : java=int, sql=INT
+    horaFim : java=int, sql=INT
+}
+
+classe Consulta {
+    dataHora : java=String, sql=VARCHAR(255)
+    duracaoMinutos : java=int, sql=INT
+    status : java=String, sql=VARCHAR(255)
+    observacoes : java=String, sql=VARCHAR(255)
+    medico : referencia=Medico
+    paciente : referencia=Paciente
+    especialidade : referencia=Especialidade
+    prontuarioRegistro : referencia=RegistroProntuario
+    receitas : referencia=List<ReceitaMedica>
+    solicitacoesExame : referencia=List<SolicitacaoExame>
+    pagamento : referencia=Pagamento
+}
+
+classe Prontuario {
+    numero : java=String, sql=VARCHAR(255)
+    dataAbertura : java=String, sql=VARCHAR(255)
+}
+
+classe RegistroProntuario {
+    anamnese : java=String, sql=VARCHAR(255)
+    diagnostico : java=String, sql=VARCHAR(255)
+    conduta : java=String, sql=VARCHAR(255)
+}
+
+classe ReceitaMedica {
+    dataEmissao : java=String, sql=VARCHAR(255)
+    itens : referencia=List<ItemReceita>
+}
+
+classe ItemReceita {
+    medicamento : java=String, sql=VARCHAR(255)
+    dosagem : java=String, sql=VARCHAR(255)
+    instrucoes : java=String, sql=VARCHAR(255)
+}
+
+classe SolicitacaoExame {
+    tipoExame : java=String, sql=VARCHAR(255)
+    dataEmissao : java=String, sql=VARCHAR(255)
+    status : java=String, sql=VARCHAR(255)
+    laboratorio : java=String, sql=VARCHAR(255)
+    resultado : java=String, sql=VARCHAR(255)
+}
+
+classe Pagamento {
+    valor : java=double, sql=DECIMAL(10,2)
+    formaPagamento : java=String, sql=VARCHAR(255)
+    dataPagamento : java=String, sql=VARCHAR(255)
+    desconto : java=double, sql=DECIMAL(10,2)
+}
+
+classe Convenio {
+    nome : java=String, sql=VARCHAR(255)
+    registroANS : java=String, sql=VARCHAR(255)
+    percentualCobertura : java=double, sql=DECIMAL(10,2)
+}
+
